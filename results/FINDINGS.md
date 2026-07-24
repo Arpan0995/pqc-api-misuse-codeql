@@ -1,4 +1,4 @@
-# Findings — A CodeQL Misuse Taxonomy for Post-Quantum Java APIs
+# Findings - A CodeQL Misuse Taxonomy for Post-Quantum Java APIs
 
 Run: July 2026, CodeQL 2.26.1, JDK 24, BouncyCastle 1.85. Raw data:
 `alerts.csv`, `precision-recall.csv`.
@@ -19,7 +19,7 @@ implemented as a CodeQL query and validated against a labeled corpus:
 | PQC-HYB-01 | hybrid exchange silently downgrades to classical | critical | yes |
 | PQC-API-01 | deprecated pre-standardization Kyber/Dilithium API | warning | yes |
 
-Five patterns are genuinely new — they exist only because a KEM's outputs are
+Five patterns are genuinely new - they exist only because a KEM's outputs are
 not a cipher's (KEM-01/02/03), because hybrids can drop their PQ half (HYB-01),
 or because of the FIPS standardization churn (API-01). Three are classic misuse
 classes (ignored verify, predictable RNG, non-ephemeral keys) that recur
@@ -48,7 +48,7 @@ break naive queries.
 - **Hard positive (KEM-01):** a ciphertext *hashed* before use as a key. A naive
   value-flow query misses it; the query follows taint through
   `MessageDigest.digest` because a hash of a public value is still public. (An
-  earlier version of the query did miss this case — it was the one false
+  earlier version of the query did miss this case - it was the one false
   negative before the taint step was added.)
 - **Hard negative (SIG-01):** a `verify()` result *returned* to the caller. It is
   used, not ignored, so the query correctly does not fire.

@@ -37,7 +37,7 @@ that recur unchanged. Details and severities: [docs/EXPERIMENT-DESIGN.md](docs/E
 On a labeled corpus of 24 sites (14 positive, 10 negative, including hard
 positives and hard negatives that break naive queries), the pack achieves
 **precision 1.000, recall 1.000, F1 1.000** ([results/precision-recall.csv](results/precision-recall.csv),
-[results/FINDINGS.md](results/FINDINGS.md)). The corpus is not trivial — e.g. a
+[results/FINDINGS.md](results/FINDINGS.md)). The corpus is not trivial - e.g. a
 KEM ciphertext hashed before misuse (a hard positive the query follows taint to
 catch) and a shared secret run through an HMAC KDF (a hard negative the query
 correctly spares).
@@ -69,13 +69,13 @@ query pack, and prints the precision/recall table.
 
 ## Related work in this series
 
-- [pqc-provider-differential](https://github.com/Arpan0995/pqc-provider-differential) —
+- [pqc-provider-differential](https://github.com/Arpan0995/pqc-provider-differential) -
   differential conformance of the same FIPS 203/204/205 providers
-- [pqc-decode-fuzzing](https://github.com/Arpan0995/pqc-decode-fuzzing) —
+- [pqc-decode-fuzzing](https://github.com/Arpan0995/pqc-decode-fuzzing) -
   decode/verify robustness fuzzing of the PQC providers
-- [pqc-jose-token-limits](https://github.com/Arpan0995/pqc-jose-token-limits) —
+- [pqc-jose-token-limits](https://github.com/Arpan0995/pqc-jose-token-limits) -
   PQ signatures vs the token plumbing of web backends
-- [pqc-hbs-state-management](https://github.com/Arpan0995/pqc-hbs-state-management) —
+- [pqc-hbs-state-management](https://github.com/Arpan0995/pqc-hbs-state-management) -
   XMSS/LMS state management under faults
 
 ## License

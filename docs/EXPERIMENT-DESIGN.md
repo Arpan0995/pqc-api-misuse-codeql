@@ -1,4 +1,4 @@
-# Experiment Design — A CodeQL Misuse Taxonomy for Post-Quantum Java APIs
+# Experiment Design - A CodeQL Misuse Taxonomy for Post-Quantum Java APIs
 
 ## Motivation
 
@@ -6,7 +6,7 @@ A decade of research (CryptoLint, CogniCrypt, CryptoGuard, MASC) established tha
 most cryptographic vulnerabilities in Java are *misuse* of correct libraries, not
 defects in the libraries themselves. With JDK 24 and BouncyCastle now exposing
 ML-KEM, ML-DSA, and SLH-DSA to ordinary developers, a new misuse era is
-beginning — and it introduces failure modes with no classical analogue: a KEM is
+beginning - and it introduces failure modes with no classical analogue: a KEM is
 not a public-key cipher, its shared secret is keying material rather than a key,
 hybrid constructions can silently drop their post-quantum half, and a wave of
 pre-standardization "Kyber"/"Dilithium" code is now deprecated. This project
@@ -47,10 +47,10 @@ should be flagged) and `good*` methods (true-negative sites that must not be).
 Ground truth is encoded in the method-name prefix, so scoring is fully
 automatic. The corpus deliberately includes:
 
-- **hard positives** that evade a naive query — e.g. a KEM ciphertext *hashed*
+- **hard positives** that evade a naive query - e.g. a KEM ciphertext *hashed*
   before use as a key (hashing a public value does not make it secret), which
   requires the query to follow taint through `MessageDigest.digest`;
-- **hard negatives** that superficially resemble misuse but are correct — e.g. a
+- **hard negatives** that superficially resemble misuse but are correct - e.g. a
   verification result *returned* to the caller (used, not ignored), and a shared
   secret expanded through an HMAC-based KDF (value changes, so a
   value-preserving "no-KDF" query must not fire).
